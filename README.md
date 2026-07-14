@@ -1,5 +1,7 @@
 # OpenRegionalWiki
 
+地域のオープンデータコンテンツをアーカイブしてきた [LocalWiki](https://localwiki.org/) に敬意を表するとともに、そのコンテンツ資産をアーカイブするためのポータルを試作してみました。
+
 GitHub Issue Formsを入力画面、GitHub Actionsを公開パイプラインとして使う、地域オープンデータCMSです。地域の知識、GeoJSON、GPX、地図を使ったストーリーを、静的なGitHub Pagesとして公開します。公開コンテンツの標準ライセンスは **CC BY 4.0** です。
 
 ## 主な機能
