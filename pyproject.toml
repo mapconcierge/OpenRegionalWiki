@@ -1,0 +1,29 @@
+[project]
+name = "open-regional-wiki"
+version = "0.1.0"
+description = "Issue-driven regional open-data CMS for GitHub Pages"
+requires-python = ">=3.12"
+dependencies = [
+  "bleach==6.2.0",
+  "Jinja2==3.1.6",
+  "Markdown==3.8.2",
+  "PyYAML==6.0.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.1"]
+
+[project.scripts]
+orw = "localwiki.cli:main"
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+

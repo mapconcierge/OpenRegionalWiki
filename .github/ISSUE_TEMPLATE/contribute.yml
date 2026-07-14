@@ -1,0 +1,92 @@
+name: 地域情報を投稿する
+description: 地域の知識・地理データ・ストーリーをCC BY 4.0で投稿します
+title: "[投稿] "
+labels: ["content-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ご投稿ありがとうございます。公開情報のみを入力し、第三者の個人情報や権利を侵害する内容は含めないでください。
+  - type: dropdown
+    id: type
+    attributes:
+      label: コンテンツ種別
+      options: [article, region, geodata, media, story]
+    validations: {required: true}
+  - type: input
+    id: title
+    attributes:
+      label: タイトル
+      placeholder: 例：谷中銀座の歴史
+    validations: {required: true}
+  - type: textarea
+    id: description
+    attributes:
+      label: 概要
+      description: 一覧や検索結果に表示する短い説明です。
+    validations: {required: true}
+  - type: input
+    id: region
+    attributes:
+      label: 地域ID
+      description: 小文字英数字とハイフンのみ（例：tokyo-taito）
+    validations: {required: true}
+  - type: input
+    id: slug
+    attributes:
+      label: 記事ID
+      description: 地域内で重複しない小文字英数字とハイフン（例：yanaka-history）
+    validations: {required: true}
+  - type: textarea
+    id: body
+    attributes:
+      label: 本文
+      description: Markdownで記述できます。HTMLは安全な要素だけが公開時に残ります。
+    validations: {required: true}
+  - type: input
+    id: source
+    attributes:
+      label: 出典URL
+      placeholder: https://example.jp/source
+    validations: {required: true}
+  - type: input
+    id: author
+    attributes:
+      label: 投稿者名
+      description: 空欄の場合はGitHubユーザー名を使用します。
+  - type: input
+    id: tags
+    attributes:
+      label: タグ
+      description: カンマ区切り（例：歴史, 商店街）
+  - type: input
+    id: thumbnail
+    attributes:
+      label: サムネイルURL
+      description: 使用権限のある画像のHTTPS URL（任意）
+  - type: textarea
+    id: geojson
+    attributes:
+      label: GeoJSON
+      description: FeatureCollection、Feature、各GeometryをJSONで指定できます（任意）。
+      render: json
+  - type: textarea
+    id: gpx
+    attributes:
+      label: GPX
+      description: GPX XML全文（任意）
+      render: xml
+  - type: textarea
+    id: story
+    attributes:
+      label: ストーリー設定
+      description: "YAML配列。各要素: title, description, center: [経度, 緯度], zoom, bearing, pitch"
+      render: yaml
+  - type: dropdown
+    id: license
+    attributes:
+      label: ライセンス
+      description: 投稿内容をCC BY 4.0で公開する権限があることを確認してください。
+      options: [CC-BY-4.0]
+    validations: {required: true}
+

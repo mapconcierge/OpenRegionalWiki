@@ -1,0 +1,23 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {"name": "皇居外苑散策ルート", "kind": "walk"},
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[139.7522, 35.6800], [139.7540, 35.6794], [139.7550, 35.6785], [139.7535, 35.6774]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "二重橋前"},
+      "geometry": {"type": "Point", "coordinates": [139.7522, 35.6800]}
+    },
+    {
+      "type": "Feature",
+      "properties": {"name": "桜田門"},
+      "geometry": {"type": "Point", "coordinates": [139.7535, 35.6774]}
+    }
+  ]
+}

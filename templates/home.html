@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">LOCAL KNOWLEDGE, OPEN TO ALL</div>
+  <h1>まちの記憶を、<br><em>ひらかれた知識</em>へ。</h1>
+  <p>風景、歴史、営み、道のり。地域に眠る知識を記録し、地図と物語で誰もが再利用できる形にします。</p>
+  <div class="hero-actions"><a class="button primary" href="#explore">記事を探す</a><a class="button secondary" href="#regions">地域を見る</a></div>
+  <dl class="stats"><div><dt>{{ items|length }}</dt><dd>公開記事</dd></div><div><dt>{{ regions|length }}</dt><dd>地域</dd></div><div><dt>CC</dt><dd>BY 4.0</dd></div></dl>
+</section>
+<section id="regions" class="section">
+  <div class="section-heading"><div><span class="eyebrow">REGIONS</span><h2>地域からたどる</h2></div><p>土地を起点に、知識と物語がつながります。</p></div>
+  <div class="region-grid">
+  {% for region, entries in regions|dictsort %}
+    <a class="region-card" href="{{ base }}/region/{{ region }}/"><span class="region-pin">⌖</span><h3>{{ region }}</h3><p>{{ entries|length }}件の記録</p><span class="arrow">→</span></a>
+  {% else %}<p class="empty">最初の地域情報をIssue Formから投稿できます。</p>{% endfor %}
+  </div>
+</section>
+<section id="explore" class="section toned">
+  <div class="section-heading"><div><span class="eyebrow">EXPLORE</span><h2>知識を探す</h2></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="地域、タグ、キーワードで検索" aria-label="記事を検索"></label></div>
+  <div id="cards" class="article-grid">
+  {% for item in items %}
+    <article class="article-card" data-search="{{ item.title }} {{ item.description }} {{ item.region }} {{ item.tags|join(' ') }}">
+      <div class="card-meta"><span class="type">{{ item.type }}</span><span>{{ item.region }}</span></div>
+      <h3><a href="{{ content_url(item) }}">{{ item.title }}</a></h3><p>{{ item.description }}</p>
+      <div class="tags">{% for tag in item.tags %}<span>#{{ tag }}</span>{% endfor %}</div>
+    </article>
+  {% else %}<p class="empty">公開記事はまだありません。</p>{% endfor %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/assets/search.js" defer></script>{% endblock %}
+

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ region }} — OpenRegionalWiki{% endblock %}
+{% block content %}
+<header class="page-hero"><span class="eyebrow">REGION</span><h1>{{ region }}</h1><p>{{ items|length }}件の地域知識が公開されています。</p></header>
+<section class="section"><div class="article-grid">
+{% for item in items %}<article class="article-card"><div class="card-meta"><span class="type">{{ item.type }}</span><time>{{ item.updated }}</time></div><h2><a href="{{ content_url(item) }}">{{ item.title }}</a></h2><p>{{ item.description }}</p><div class="tags">{% for tag in item.tags %}<span>#{{ tag }}</span>{% endfor %}</div></article>{% endfor %}
+</div></section>
+{% endblock %}
+
