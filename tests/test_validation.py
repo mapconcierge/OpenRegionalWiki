@@ -45,11 +45,11 @@ article
 ### 地域ID
 test-region
 ### 記事ID
-river-walk
+_No response_
 ### 本文
 安全な本文です。
 ### 出典URL
-https://example.com/source
+_No response_
 ### 投稿者名
 Tester
 ### タグ
@@ -68,9 +68,11 @@ _No response_
 _No response_
 """
     event = tmp_path / "event.json"
-    event.write_text(json.dumps({"issue": {"number": 7, "body": body, "user": {"login": "tester"}}}), encoding="utf-8")
+    event.write_text(json.dumps({"issue": {"number": 7, "created_at": "2026-07-15T03:04:05Z", "body": body, "user": {"login": "tester"}}}), encoding="utf-8")
     result = ingest_event(event, tmp_path)
     assert not result.problems
     assert result.output and result.output.exists()
+    assert result.output.parent.name == "20260715-030405-7"
     assert (result.output.parent / "data.geojson").exists()
     assert "license: CC-BY-4.0" in result.output.read_text(encoding="utf-8")
+    assert "source: ''" in result.output.read_text(encoding="utf-8")
