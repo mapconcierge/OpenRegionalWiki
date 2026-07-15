@@ -35,8 +35,8 @@ body:
     id: slug
     attributes:
       label: 記事ID
-      description: 地域内で重複しない小文字英数字とハイフン（例：yanaka-history）
-    validations: {required: true}
+      description: 未入力の場合はIssue作成日時から YYYYMMDD-HHMMSS-<Issue番号> を自動生成します。任意指定する場合は、地域内で重複しない小文字英数字とハイフンを使用してください。
+      placeholder: 例：yanaka-history（未入力なら自動生成）
   - type: textarea
     id: body
     attributes:
@@ -47,8 +47,8 @@ body:
     id: source
     attributes:
       label: 出典URL
+      description: 参考資料や公式情報がある場合に入力してください（任意）。
       placeholder: https://example.jp/source
-    validations: {required: true}
   - type: input
     id: author
     attributes:
@@ -68,7 +68,7 @@ body:
     id: geojson
     attributes:
       label: GeoJSON
-      description: FeatureCollection、Feature、各GeometryをJSONで指定できます（任意）。
+      description: FeatureCollection、Feature、各GeometryをJSONで指定できます（任意）。作成・編集には https://geojson.io/ の利用を推奨します。
       render: json
   - type: textarea
     id: gpx
@@ -89,4 +89,3 @@ body:
       description: 投稿内容をCC BY 4.0で公開する権限があることを確認してください。
       options: [CC-BY-4.0]
     validations: {required: true}
-

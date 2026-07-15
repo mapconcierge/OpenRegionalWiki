@@ -6,7 +6,7 @@ import json
 import os
 import re
 from dataclasses import dataclass
-from datetime import date
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -67,6 +67,17 @@ def _parse_story(value: str) -> tuple[list[dict[str, Any]], list[Problem]]:
     return clean, errors
 
 
+def _default_slug(issue: dict[str, Any]) -> str:
+    """Create a stable Issue-derived ID when the contributor leaves it blank."""
+    created_at = str(issue.get("created_at", ""))
+    try:
+        created = datetime.fromisoformat(created_at.replace("Z", "+00:00"))
+    except ValueError:
+        created = datetime.now(UTC)
+    issue_number = int(issue.get("number", 0))
+    return f"{created:%Y%m%d-%H%M%S}-{issue_number}"
+
+
 def ingest_event(event_path: Path, root: Path) -> IngestResult:
     event = json.loads(event_path.read_text(encoding="utf-8"))
     issue = event.get("issue", {})
@@ -85,7 +96,7 @@ def ingest_event(event_path: Path, root: Path) -> IngestResult:
     today = date.today().isoformat()
     content = Content(
         type=values["type"], title=values["title"], description=values["description"],
-        region=values["region"], slug=values["slug"], body=values["body"],
+        region=values["region"], slug=values["slug"] or _default_slug(issue), body=values["body"],
         source=values["source"], author=author, tags=tags,
         license=values["license"], created=today, updated=today,
         thumbnail=values["thumbnail"], story=story,

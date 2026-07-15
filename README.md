@@ -57,7 +57,7 @@ python -m http.server 8000 -d public
 ## 投稿と公開の流れ
 
 1. GitHubの **Issues → New issue → 地域情報を投稿する** を開きます。
-2. 種別、タイトル、概要、地域ID、記事ID、本文、出典、ライセンスを入力します。
+2. 種別、タイトル、概要、地域ID、本文、ライセンスを入力します。記事IDと出典URLは任意です。
 3. 必要に応じてGeoJSON、GPX、ストーリー設定を追加します。
 4. Issueを作成すると `ingest-issue.yml` が起動します。
 5. 検証に成功すると、記事とデータが `content/` に自動コミットされ、Issueに完了コメントが付きます。
@@ -65,7 +65,7 @@ python -m http.server 8000 -d public
 
 入力エラー時は公開せず、修正箇所をIssueへコメントします。Issue本文を編集すると再検証されます。NGワード検出時は `moderation-required` ラベルを付け、管理者レビュー待ちにします。誤検出を解消する場合は本文または `config/blocklist.txt` を修正してIssueを再編集してください。
 
-同じ地域IDと記事IDの組み合わせは上書きできません。既存記事の修正は通常のPull Requestで `content/` を編集してください。これにより、投稿Issueによる意図しない既存データの置換を防ぎます。
+記事IDを省略すると、Issueの作成日時と番号から `YYYYMMDD-HHMMSS-<Issue番号>` 形式で自動生成します。同じ地域IDと記事IDの組み合わせは上書きできません。既存記事の修正は通常のPull Requestで `content/` を編集してください。これにより、投稿Issueによる意図しない既存データの置換を防ぎます。
 
 ## コンテンツ形式
 
@@ -93,6 +93,8 @@ Markdown本文
 ```
 
 `type` は `region`, `article`, `geodata`, `media`, `story` のいずれかです。ローカルGeoJSON/GPXは記事と同じディレクトリに置きます。GeoJSONはPoint、LineString、Polygon、それぞれのMulti系、GeometryCollection、Feature、FeatureCollectionに対応します。
+
+`source` は任意です。GeoJSONの作成・編集には [geojson.io](https://geojson.io/) の利用を推奨します。作成したJSONをIssue FormのGeoJSON欄へ貼り付けてください。
 
 ストーリーはFront Matterの `story` 配列で指定します。
 

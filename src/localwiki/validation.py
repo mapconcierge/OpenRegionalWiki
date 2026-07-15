@@ -135,7 +135,7 @@ def load_blocklist(path: Path | None = None) -> tuple[str, ...]:
 
 def validate_content(content: Content, content_dir: Path | None = None) -> list[Problem]:
     errors: list[Problem] = []
-    for field in ("title", "description", "region", "source", "author", "created", "updated"):
+    for field in ("title", "description", "region", "author", "created", "updated"):
         if not getattr(content, field).strip():
             errors.append(Problem(field, "必須項目です"))
     if content.type not in ALLOWED_TYPES:
